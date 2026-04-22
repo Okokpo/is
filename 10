@@ -1,0 +1,37 @@
+-- GUI Button (Click là spam luôn)
+
+local Event = game:GetService("ReplicatedStorage").UserVote
+
+local modes = {
+    "Scary",
+    "Cute",
+    "Villains",
+    "Orange",
+    "Creatures",
+    "BestOverall"
+}
+
+-- Tạo GUI
+local ScreenGui = Instance.new("ScreenGui")
+local Button = Instance.new("TextButton")
+
+ScreenGui.Parent = game.CoreGui
+
+Button.Parent = ScreenGui
+Button.Size = UDim2.new(0, 120, 0, 50)
+Button.Position = UDim2.new(0, 20, 0, 200)
+Button.Text = "CLICK"
+Button.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+Button.TextColor3 = Color3.new(1,1,1)
+
+-- Khi bấm → chạy luôn
+Button.MouseButton1Click:Connect(function()
+    task.spawn(function()
+        while true do
+            for _, mode in ipairs(modes) do
+                Event:InvokeServer({["vote"] = 1}, mode)
+            end
+            task.wait()
+        end
+    end)
+end)
